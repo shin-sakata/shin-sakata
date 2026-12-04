@@ -2,66 +2,27 @@
 
 # shin-sakata
 
-東京を拠点とするソフトウェアエンジニア、スクラムマスター。専門は Web と AI エージェント\
+東京を拠点とするソフトウェアエンジニア、スクラムマスター\
 HERP では、採用 AI エージェント [AI Recruiter](https://lp.herp.cloud/ai-recruiter) を設計・実装した\
-現在は業務委託で開発に携わりつつ、個人プロジェクト [langify.org](https://github.com/langify-org) を進めている
+現在は業務委託で開発に携わりつつ、個人プロジェクト [langify.org](https://github.com/langify-org) で研究開発と OSS 開発を行っている
 
 連絡先：[X](https://x.com/lambda_funtaro) / [YOUTRUST](https://youtrust.jp/users/shin-sakata)
 
 ## [langify.org](https://github.com/langify-org)
 
-Muse、dot、Claude Duet、Grok Bot のように、AI エージェントは専用の計算機で常時稼働する存在になりつつある\
-langify.org は、それをセルフホストで実現する技術を研究開発し、OSS として公開していく\
-一部はすでに公開している
+プログラミング言語・形式検証・AI システム周辺の研究開発を行い、成果を OSS として公開している
 
-- **Always-on**\
-  ノート PC を閉じれば、エージェントも止まる\
-  専用の計算機で常時稼働させ、会話と状態を保ち続ける
-- **Anywhere**\
-  どの端末からでも、同じエージェントに話しかけ、仕事を任せられる
-- **Replaceable**\
-  モデルも、ツールの接続方式も、ハーネスも、数か月で入れ替わる\
-  基盤を層に分けて標準的なプロトコルでつなぎ、層ごとに置き換えられるようにする
-- **Secure by design**\
-  エージェントの入口はインターネットに出さず、VPN の内側に閉じる\
-  ホスト OS は、不変で自動更新される IncusOS\
-  認証情報は 1Password に集約し、エージェントが触れる範囲を最小限に絞る\
-  常駐するエージェントを安全に運用する方法そのものも、研究の対象としている
-
-```mermaid
-flowchart LR
-  client(["Any device"])
-
-  subgraph platform["Platform — homelab"]
-    subgraph env["Environment — hq"]
-      harness["Agent Harness"]
-    end
-    llmgw["LLM gateway"]
-    mcp["MCP gateway"]
-  end
-
-  provider["LLM Provider"]
-  llm(["LLM"])
-  tools(["Services"])
-
-  client -- "VPN" --> harness
-  harness -- "HTTP API" --> llmgw --> provider --> llm
-  harness -- "MCP" --> mcp --> tools
-
-  classDef core stroke-width:3px
-  class harness core
-  style platform fill:none,stroke-dasharray:6 4
-  style env fill:none
-```
-
-- **Platform**：homelab — IncusOS 上のインスタンスを OpenTofu で定義
-- **Environment**：hq — ハーネスが常駐する NixOS の仮想マシン
-- **Harness の拡張**：[deepseek-harness-plugins](https://github.com/langify-org/deepseek-harness-plugins) — Discord 連携、code-server、会話の分岐
+- **[residual-verification](https://github.com/langify-org/residual-verification)**\
+  境界型と保存則による残余検証（Residual Verification）の Lean 4 による形式化
+- **[sound-ts](https://github.com/langify-org/sound-ts)**\
+  Residual Verification を基盤とし、Node.js 26 で直接実行できる検証付き TypeScript サブセット
+- **[oauth-broker](https://github.com/langify-org/oauth-broker)**\
+  Rust 単一バイナリの OAuth 2.1 トークンブローカー兼ストリーミング HTTP/SSE リバースプロキシ（NixOS モジュール付き）
 
 ## 経歴
 
 - **[langify.org](https://github.com/langify-org)**（個人プロジェクト）\
-  常駐型 AI エージェントの実行基盤の研究開発と OSS 化
+  プログラミング言語・形式検証・AI システム周辺の研究開発と OSS 開発
 - **[Spir](https://www.spirinc.com/)**（2026.01〜、業務委託）\
   日程調整 SaaS の開発
 - **[BrainPad](https://www.brainpad.co.jp/)**（2025.07〜2025.10、業務委託）\

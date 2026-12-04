@@ -2,66 +2,27 @@
 
 # shin-sakata
 
-Software engineer and Scrum Master in Tokyo, specializing in the web and AI agents.\
+Software engineer and Scrum Master in Tokyo.\
 At HERP, I designed and built [AI Recruiter](https://lp.herp.cloud/ai-recruiter), a recruiting AI agent.\
-Now I work freelance, and run [langify.org](https://github.com/langify-org), my personal project.
+Now I work freelance, while conducting independent R&D and building open-source software at [langify.org](https://github.com/langify-org).
 
 Contact: [X](https://x.com/lambda_funtaro) / [YOUTRUST](https://youtrust.jp/users/shin-sakata)
 
 ## [langify.org](https://github.com/langify-org)
 
-Like Muse, dot, Claude Duet, and Grok Bot, AI agents are moving onto computers of their own, running around the clock.\
-langify.org researches and builds what it takes to self-host them, and open-sources it.\
-Parts of it are already public.
+Independent software R&D exploring programming languages, formal verification, and infrastructure for AI systems, released as open source.
 
-- **Always-on**\
-  Close your laptop, and your agent stops.\
-  Here, agents run around the clock on a dedicated machine, keeping their conversations and state.
-- **Anywhere**\
-  Talk to the same agent and hand it work from any device.
-- **Replaceable**\
-  Models, tool protocols, and harnesses turn over every few months.\
-  The platform is split into layers joined by standard protocols, so each can be swapped on its own.
-- **Secure by design**\
-  The way in to the agents stays inside a VPN, never on the internet.\
-  The host runs IncusOS: immutable, and self-updating.\
-  Credentials live in 1Password, and agents reach only what they need.\
-  Running always-on agents safely is itself part of the research.
-
-```mermaid
-flowchart LR
-  client(["Any device"])
-
-  subgraph platform["Platform — homelab"]
-    subgraph env["Environment — hq"]
-      harness["Agent Harness"]
-    end
-    llmgw["LLM gateway"]
-    mcp["MCP gateway"]
-  end
-
-  provider["LLM Provider"]
-  llm(["LLM"])
-  tools(["Services"])
-
-  client -- "VPN" --> harness
-  harness -- "HTTP API" --> llmgw --> provider --> llm
-  harness -- "MCP" --> mcp --> tools
-
-  classDef core stroke-width:3px
-  class harness core
-  style platform fill:none,stroke-dasharray:6 4
-  style env fill:none
-```
-
-- **Platform**: homelab — Instances on IncusOS, defined with OpenTofu
-- **Environment**: hq — The NixOS VM where the harness lives
-- **Harness extensions**: [deepseek-harness-plugins](https://github.com/langify-org/deepseek-harness-plugins) — Discord, code-server, conversation forks
+- **[residual-verification](https://github.com/langify-org/residual-verification)**\
+  Formal foundations of residual verification in Lean 4: boundary types, graded evidence with `SAVEPOINT` rollback, and conservation laws
+- **[sound-ts](https://github.com/langify-org/sound-ts)**\
+  Direct-exec verified TypeScript subset (`*.sound.ts`) backed by Residual Verification in Lean 4
+- **[oauth-broker](https://github.com/langify-org/oauth-broker)**\
+  Single-binary OAuth 2.1 token broker and streaming HTTP/SSE reverse proxy in Rust, with a NixOS module
 
 ## Career
 
 - **[langify.org](https://github.com/langify-org)** (personal project)\
-  Research, development, and open-sourcing of a platform for always-on AI agents
+  Independent R&D and open-source work on programming languages, formal verification, and AI systems
 - **[Spir](https://www.spirinc.com/)** (2026.01–, freelance)\
   Scheduling SaaS
 - **[BrainPad](https://www.brainpad.co.jp/)** (2025.07–2025.10, freelance)\
